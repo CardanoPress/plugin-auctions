@@ -11,6 +11,7 @@ namespace CardanoPress\Dependencies\ThemePlate\Enqueue;
 
 abstract class LoaderTag {
 
+	/** @var array<string, mixed> */
 	protected array $dependencies;
 
 	public const MAIN_PROPERTY = '';
@@ -19,11 +20,15 @@ abstract class LoaderTag {
 		'blocking',
 		'crossorigin',
 		'integrity',
+		'nonce',
 		'referrerpolicy',
+
+		// deprecated
+		'charset',
 	);
 
 	/**
-	 * @param array $dependencies List of dependencies to be handled with their attributes
+	 * @param array<string, mixed> $dependencies List of dependencies to be handled with their attributes
 	 */
 	public function __construct( array $dependencies ) {
 
@@ -41,7 +46,7 @@ abstract class LoaderTag {
 			if ( in_array( 'noscript', array_keys( $attributes ), true ) ) {
 				unset( $attributes['noscript'] );
 
-				$tag = '<noscript>' . $tag . '</noscript>';
+				$tag = sprintf( "<noscript>%s</noscript>\n", trim( $tag ) );
 			}
 
 			$this->clean( $tag, $attributes, $property );
@@ -56,6 +61,11 @@ abstract class LoaderTag {
 	}
 
 
+	/**
+	 * @param array<string, mixed> $data
+	 *
+	 * @return array<string, mixed>
+	 */
 	public static function filter_attributes( array $data ): array {
 
 		$attributes  = array_merge( self::ATTRIBUTES, static::ATTRIBUTES );
@@ -63,7 +73,7 @@ abstract class LoaderTag {
 
 		$custom = array_filter(
 			$data,
-			function( $key ) {
+			function ( $key ): bool {
 				return 'data-' === substr( $key, 0, 5 );
 			},
 			ARRAY_FILTER_USE_KEY
@@ -74,6 +84,7 @@ abstract class LoaderTag {
 	}
 
 
+	/** @param array<string, mixed> $attributes */
 	private function clean( string &$tag, array &$attributes, string $property ): void {
 
 		$pattern     = array();
@@ -86,11 +97,16 @@ abstract class LoaderTag {
 
 		unset( $attributes[ $property ] );
 
-		$tag = preg_replace( $pattern, $replacement, $tag );
+		$replaced = preg_replace( $pattern, $replacement, $tag );
+
+		if ( null !== $replaced ) {
+			$tag = $replaced;
+		}
 
 	}
 
 
+	/** @param array<string, mixed> $attributes */
 	private function stringify( array $attributes ): string {
 
 		$string = '';

@@ -7,7 +7,6 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'CardanoPress\\Dependencies\\' => array($vendorDir . '/cardanopress/framework/dependencies'),
-    'CardanoPress\\Auctions\\Dependencies\\' => array($baseDir . '/'),
     'CardanoPress\\Auctions\\' => array($baseDir . '/../src'),
     'CardanoPress\\' => array($vendorDir . '/cardanopress/framework/src'),
     'Automattic\\Jetpack\\Autoloader\\' => array($vendorDir . '/automattic/jetpack-autoloader/src'),

@@ -6,7 +6,7 @@
  * Author:      Gene Alyson Fortunado Torcende
  * Author URI:  https://cardanopress.io
  * Description: A CardanoPress extension for auctions.
- * Version:     0.3.0
+ * Version:     0.3.1
  * License:     GPL-2.0-only
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  *
@@ -41,7 +41,14 @@ if (! defined('CP_AUCTIONS_FILE')) {
 require_once plugin_dir_path(CP_AUCTIONS_FILE) . 'dependencies/vendor/autoload_packages.php';
 
 // Instantiate the updater
-EUM_Handler::run(CP_AUCTIONS_FILE, 'https://raw.githubusercontent.com/CardanoPress/plugin-auctions/main/update-data.json');
+// Releases that need PHP 8.2 are offered only through their own feed, so sites on older PHP stay on this line.
+EUM_Handler::run(
+    CP_AUCTIONS_FILE,
+    sprintf(
+        'https://raw.githubusercontent.com/CardanoPress/plugin-auctions/main/%s.json',
+        PHP_VERSION_ID >= 80200 ? 'update-data-php82' : 'update-data'
+    )
+);
 
 function cpAuctions(): Application
 {
