@@ -9,7 +9,7 @@
  * @since   0.1.0
  */
 
-$postId = get_the_ID();
+$postId = (int) get_the_ID();
 $address = get_post_meta($postId, 'auction_address', true);
 $amount = get_post_meta($postId, 'auction_amount', true);
 
@@ -17,7 +17,7 @@ cardanoPress()->compatibleHeader();
 
 ?>
 
-<div id="auction-<?php echo esc_attr($postId); ?>" class="py-5">
+<div id="auction-<?php echo esc_attr((string) $postId); ?>" class="py-5">
     <div class="container">
         <?php while (have_posts()) : ?>
             <?php the_post(); ?>

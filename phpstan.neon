@@ -1,7 +1,11 @@
 parameters:
   level: 5
   excludePaths:
-    - vendor
+    analyse:
+      - dependencies
+    analyseAndScan:
+      - vendor
+      - tests/bundled-dependencies.php
   scanFiles:
     - cardanopress-auctions.php
   scanDirectories:
