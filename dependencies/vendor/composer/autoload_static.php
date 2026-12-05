@@ -12,37 +12,32 @@ class ComposerStaticInitb338fc2a1055be229ce3206ee3fb6ec6
     );
 
     public static $prefixLengthsPsr4 = array (
-        'C' => 
+        'C' =>
         array (
             'CardanoPress\\Dependencies\\' => 26,
-            'CardanoPress\\Auctions\\Dependencies\\' => 35,
             'CardanoPress\\Auctions\\' => 22,
             'CardanoPress\\' => 13,
         ),
-        'A' => 
+        'A' =>
         array (
             'Automattic\\Jetpack\\Autoloader\\' => 30,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'CardanoPress\\Dependencies\\' => 
+        'CardanoPress\\Dependencies\\' =>
         array (
             0 => __DIR__ . '/..' . '/cardanopress/framework/dependencies',
         ),
-        'CardanoPress\\Auctions\\Dependencies\\' => 
-        array (
-            0 => __DIR__ . '/../..' . '/',
-        ),
-        'CardanoPress\\Auctions\\' => 
+        'CardanoPress\\Auctions\\' =>
         array (
             0 => __DIR__ . '/../..' . '/../src',
         ),
-        'CardanoPress\\' => 
+        'CardanoPress\\' =>
         array (
             0 => __DIR__ . '/..' . '/cardanopress/framework/src',
         ),
-        'Automattic\\Jetpack\\Autoloader\\' => 
+        'Automattic\\Jetpack\\Autoloader\\' =>
         array (
             0 => __DIR__ . '/..' . '/automattic/jetpack-autoloader/src',
         ),
@@ -52,7 +47,6 @@ class ComposerStaticInitb338fc2a1055be229ce3206ee3fb6ec6
         'CardanoPress\\Auctions\\Admin' => __DIR__ . '/../..' . '/../src/Admin.php',
         'CardanoPress\\Auctions\\Application' => __DIR__ . '/../..' . '/../src/Application.php',
         'CardanoPress\\Auctions\\Installer' => __DIR__ . '/../..' . '/../src/Installer.php',
-        'CardanoPress\\Auctions\\Licenser' => __DIR__ . '/../..' . '/../src/Licenser.php',
         'CardanoPress\\Auctions\\Manifest' => __DIR__ . '/../..' . '/../src/Manifest.php',
         'CardanoPress\\Auctions\\Templates' => __DIR__ . '/../..' . '/../src/Templates.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',

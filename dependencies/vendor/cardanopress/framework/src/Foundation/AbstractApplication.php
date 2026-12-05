@@ -16,10 +16,9 @@ use CardanoPress\SharedBase;
 abstract class AbstractApplication extends SharedBase implements ApplicationInterface, HookInterface
 {
     protected string $pluginFile;
+    /** @var array<string, string> */
     protected array $data;
     protected Logger $logger;
-
-    public const LOG_DIR = 'cardanopress-logs';
 
     public function __construct(string $pluginFile)
     {
@@ -29,7 +28,7 @@ abstract class AbstractApplication extends SharedBase implements ApplicationInte
 
         $this->pluginFile = $pluginFile;
         $this->data = get_plugin_data($pluginFile, false, false);
-        $this->logger = new Logger(self::LOG_DIR);
+        $this->logger = new Logger('cardanopress-logs');
 
         $this->initialize();
     }

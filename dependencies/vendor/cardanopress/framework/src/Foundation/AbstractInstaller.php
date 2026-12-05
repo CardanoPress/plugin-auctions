@@ -45,7 +45,7 @@ abstract class AbstractInstaller extends SharedBase implements InstallerInterfac
         WP_Filesystem();
 
         if ($wp_filesystem) {
-            $logDir = $wp_filesystem->wp_content_dir() . $this->application::LOG_DIR;
+            $logDir = $wp_filesystem->wp_content_dir() . 'cardanopress-logs';
 
             if (! $wp_filesystem->exists($logDir)) {
                 $wp_filesystem->mkdir($logDir);
@@ -91,7 +91,7 @@ abstract class AbstractInstaller extends SharedBase implements InstallerInterfac
         delete_transient(static::DATA_PREFIX . 'activating');
     }
 
-    public function maybeDoUpgrades($isActivating = false): void
+    public function maybeDoUpgrades(?bool $isActivating = false): void
     {
         $currentVersion = get_option(static::DATA_PREFIX . 'version', '');
         $appVersion = $this->application->getData('Version');

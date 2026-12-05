@@ -20,19 +20,13 @@ class GroupField extends Field {
 
 	protected function initialize(): void {
 
-		$clone = clone $this;
-
-		$clone->config['repeatable'] = false;
-
-		$default = FieldsHelper::get_default_value( $clone );
-
-		$this->config['default'] = $default;
+		$this->config['default'] = FieldsHelper::get_default_value( $this );
 		$this->config['fields']  = FieldsHelper::group_fields( $this->config['fields'] ?? array() );
 
 	}
 
 	/**
-	 * @param array $value
+	 * @param array<string, mixed> $value
 	 */
 	public function render( $value ): void {
 
@@ -44,7 +38,7 @@ class GroupField extends Field {
 		foreach ( $fields->get_collection() as $field ) {
 			$field->set_id( $this->get_config( 'id' ) . '_' . $field->data_key() );
 			$field->set_name( $this->get_config( 'name' ) . '[' . $field->data_key() . ']' );
-			$fields->layout( $field, $value[ $field->data_key() ] ?? $field->get_config( 'default' ) );
+			$fields->layout( $field, $value[ $field->data_key() ] ?? $field->get_config( 'default' ), $this->current_id );
 		}
 
 	}

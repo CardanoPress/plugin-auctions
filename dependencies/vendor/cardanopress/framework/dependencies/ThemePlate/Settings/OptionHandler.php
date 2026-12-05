@@ -15,18 +15,19 @@ use CardanoPress\Dependencies\ThemePlate\Core\Helper\MainHelper;
 
 class OptionHandler extends Handler {
 
+	/** @var null|array<string, mixed> */
 	protected ?array $saved_values = null;
 
 
 	public function get_value( Field $field, string $data_prefix, string $current_id ) {
 
 		if ( null === $this->saved_values ) {
-			$this->saved_values = get_option( $current_id, array() );
+			$this->saved_values = (array) get_option( $current_id, array() );
 		}
 
 		$stored = $this->saved_values[ $field->data_key( $data_prefix ) ] ?? '';
 
-		// phpcs:ignore WordPress.PHP.DisallowShortTernary.Found
+		// phpcs:ignore Universal.Operators.DisallowShortTernary
 		$value = $stored ?: $field->get_config( 'default' );
 
 		if (
@@ -36,7 +37,7 @@ class OptionHandler extends Handler {
 				! MainHelper::is_sequential( $value )
 			)
 		) {
-			$value = array( $value );
+			return array( $value );
 		}
 
 		return $value;

@@ -10,6 +10,7 @@
 namespace CardanoPress\Dependencies\ThemePlate\Settings;
 
 use CardanoPress\Dependencies\ThemePlate\Core\Config;
+use CardanoPress\Dependencies\ThemePlate\Core\Fields;
 use CardanoPress\Dependencies\ThemePlate\Core\Form;
 use CardanoPress\Dependencies\ThemePlate\Core\Handler;
 use CardanoPress\Dependencies\ThemePlate\Core\Helper\BoxHelper;
@@ -19,7 +20,9 @@ use CardanoPress\Dependencies\ThemePlate\Core\Helper\FormHelper;
 class OptionBox extends Form {
 
 	protected string $option_name = '';
-	protected array $menu_pages   = array();
+
+	/** @var string[] */
+	protected array $menu_pages = array();
 
 
 	protected function get_handler(): Handler {
@@ -54,7 +57,7 @@ class OptionBox extends Form {
 		foreach ( $this->menu_pages as $menu_page ) {
 			$section = $menu_page . '_' . $this->config['context'];
 
-			add_filter( 'sanitize_option_' . $menu_page, array( $this, 'sanitize_option' ) );
+			add_filter( 'sanitize_option_' . $menu_page, array( OptionHelpers::class, 'sanitize' ), 10, 2 );
 			add_action( 'themeplate_page_' . $menu_page . '_load', array( FormHelper::class, 'enqueue_assets' ) );
 			add_action( 'themeplate_settings_' . $section, array( $this, 'layout_postbox' ), $priority );
 			add_filter( 'themeplate_setting_' . $menu_page . '_schema', array( $this, 'build_schema' ), $priority );
@@ -78,17 +81,6 @@ class OptionBox extends Form {
 	}
 
 
-	public function sanitize_option( ?array $value ): array {
-
-		if ( null === $value ) {
-			return array();
-		}
-
-		return BoxHelper::prepare_save( $value );
-
-	}
-
-
 	public function get_config(): Config {
 
 		return new Config( $this->config['data_prefix'], $this->fields );
@@ -96,9 +88,13 @@ class OptionBox extends Form {
 	}
 
 
+	/**
+	 * @param array<mixed> $data
+	 * @return array<mixed>
+	 */
 	public function build_schema( array $data ): array {
 
-		if ( null === $this->fields ) {
+		if ( ! $this->fields instanceof Fields ) {
 			return $data;
 		}
 
@@ -115,26 +111,17 @@ class OptionBox extends Form {
 	public function register_setting(): void {
 
 		foreach ( $this->menu_pages as $menu_page ) {
-			$schema = apply_filters( 'themeplate_setting_' . $menu_page . '_schema', array() );
+			$option = OptionHelpers::schema_default( $menu_page );
 			$args   = array(
-				'default'      => array(),
+				'default'      => $option['default'],
 				'type'         => 'object',
 				'show_in_rest' => array(
 					'schema' => array(
 						'type'       => 'object',
-						'properties' => $schema,
+						'properties' => $option['schema'],
 					),
 				),
 			);
-
-			if ( ! empty( $schema ) ) {
-				$args['default'] = array_map(
-					function( $field ) {
-						return $field['default'];
-					},
-					$schema
-				);
-			}
 
 			register_setting( $menu_page, $menu_page, $args );
 		}
