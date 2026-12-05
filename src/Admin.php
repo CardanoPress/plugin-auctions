@@ -22,8 +22,8 @@ class Admin extends AbstractAdmin
     public function setupHooks(): void
     {
         $this->registerPostType();
-        $this->auctionSettingsMetaBox();
 
+        add_action('init', [$this, 'auctionSettingsMetaBox']);
         add_action(Installer::DATA_PREFIX . 'activating', [$this, 'pluginActivating']);
     }
 
@@ -45,7 +45,7 @@ class Admin extends AbstractAdmin
         $postType->register();
     }
 
-    private function auctionSettingsMetaBox(): void
+    public function auctionSettingsMetaBox(): void
     {
         $postMeta = new PostMeta(__('Auction Settings', 'cardanopress-auctions'), [
             'data_prefix' => 'auction_',
