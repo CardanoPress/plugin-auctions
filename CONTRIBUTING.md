@@ -29,7 +29,7 @@ composer run analyse
 composer run test
 ```
 
-The tests drop and recreate the WordPress tables in the configured database on every run, so give them a database of their own. The suite has no test cases yet, so `composer run test` prints `No tests executed!` and exits 0; it still proves that WordPress and the test library load. `composer run test:unit` and `composer run test:integration` run one kind of test.
+The tests drop and recreate the WordPress tables in the configured database on every run, so give them a database of their own. `composer run test:unit` and `composer run test:integration` run one kind of test.
 
 Use `composer install`, never `composer update`, for day-to-day work, so the locked tools stay in place.
 
