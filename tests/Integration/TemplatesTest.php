@@ -59,7 +59,13 @@ class TemplatesTest extends WP_UnitTestCase
     /** @dataProvider for_auction_pages */
     public function test_keeps_the_theme_template_while_core_is_not_running(string $page): void
     {
-        $application = new Application(CP_AUCTIONS_FILE);
+        // InstallerTest loads core into this process, so the core plugin's absence is stood in for here.
+        $application = new class (CP_AUCTIONS_FILE) extends Application {
+            public function isReady(): bool
+            {
+                return false;
+            }
+        };
         $this->assertFalse($application->isReady());
 
         $this->visit($page);
