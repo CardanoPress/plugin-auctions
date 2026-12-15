@@ -16,6 +16,14 @@ class ManifestTest extends WP_UnitTestCase
 {
     protected string $root;
 
+    public static function set_up_before_class(): void
+    {
+        parent::set_up_before_class();
+
+        // The core plugin registers the payment script the auction pages enqueue.
+        require_once dirname(__DIR__, 2) . '/.cache/cardanopress/cardanopress.php';
+    }
+
     public function set_up(): void
     {
         parent::set_up();
