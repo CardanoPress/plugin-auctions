@@ -25,29 +25,7 @@ class Manifest extends AbstractManifest
 
     public function autoEnqueues(): void
     {
-        wp_register_style(
-            self::HANDLE_PREFIX . 'bootstrap',
-            plugin_dir_url($this->path) . 'vendor/bootstrap.min.css',
-            [],
-            '5.1.3'
-        );
-        wp_register_script(
-            self::HANDLE_PREFIX . 'bootstrap',
-            plugin_dir_url($this->path) . 'vendor/bootstrap.bundle.min.js',
-            ['jquery'],
-            '5.1.3',
-            true,
-        );
-
         if (is_singular('auction') || is_post_type_archive('auction')) {
-            if (! wp_style_is('cardanopress_bootstrap-style')) {
-                wp_enqueue_style(self::HANDLE_PREFIX . 'bootstrap');
-            }
-
-            if (! wp_script_is('cardanopress_bootstrap-script')) {
-                wp_enqueue_script(self::HANDLE_PREFIX . 'bootstrap');
-            }
-
             wp_enqueue_script('cardanopress-payment');
         }
     }
