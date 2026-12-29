@@ -55,6 +55,7 @@ class Admin extends AbstractAdmin
             'address' => [
                 'title' => __('Wallet Address', 'cardanopress-auctions'),
                 'type' => 'text',
+                'information' => __('Letters, digits and underscores only, such as addr1... With anything else the auction page shows no wallet and no bid form.', 'cardanopress-auctions'), // phpcs:ignore Generic.Files.LineLength.TooLong
             ],
             'amount' => [
                 'title' => __('Amount in ADA', 'cardanopress-auctions'),
