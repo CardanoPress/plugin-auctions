@@ -9,11 +9,15 @@
  * @since   0.1.0
  */
 
-if (empty($address)) {
+if (empty($address) || ! is_string($address)) {
     return;
 }
 
 $data = compact('address');
+$json = (string) wp_json_encode($data, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP);
+
+// Keeps text in brackets as it was written.
+$encoded = strtr(esc_attr($json), ['[' => '&#x5B;', ']' => '&#x5D;']);
 
 ?>
 
@@ -21,7 +25,7 @@ $data = compact('address');
     <p class="fs-5 col-sm-auto col-form-label">Address</p>
 
     <div class="col-sm">
-        <span class="input-group" x-data="<?php echo esc_attr(json_encode($data)); ?>">
+        <span class="input-group" x-data="<?php echo $encoded; ?>">
             <input x-bind:value="address" type="text" class="form-control" readonly disabled>
             <button class="btn btn-outline-secondary" @click.prevent="clipboardValue(address)">Copy</button>
         </span>

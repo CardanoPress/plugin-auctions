@@ -10,8 +10,8 @@
  */
 
 $postId = (int) get_the_ID();
-$address = get_post_meta($postId, 'auction_address', true);
-$amount = get_post_meta($postId, 'auction_amount', true);
+$address = cPAuctions()->usableAddress(get_post_meta($postId, 'auction_address', true));
+$amount = cPAuctions()->usableAmount(get_post_meta($postId, 'auction_amount', true));
 
 cardanoPress()->compatibleHeader();
 
