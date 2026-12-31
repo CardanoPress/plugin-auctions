@@ -9,7 +9,7 @@
  * @since   0.1.0
  */
 
-if (empty($address)) {
+if (empty($address) || ! is_string($address) || ! is_scalar($amount ?? '')) {
     return;
 }
 
@@ -17,11 +17,18 @@ if (empty($amount)) {
     $amount = 1;
 }
 
-$attributes = 'data-address=' . esc_attr($address) . ' data-amount=' . esc_attr($amount);
+// Keeps entities and text in brackets as they were written.
+$encode = static function ($value): string {
+    return strtr(htmlspecialchars((string) $value, ENT_QUOTES), ['[' => '&#x5B;', ']' => '&#x5D;']);
+};
 
 ?>
 
-<form x-data="paymentForm" <?php echo esc_html($attributes); ?>>
+<form
+    x-data="paymentForm"
+    data-address="<?php echo $encode($address); ?>"
+    data-amount="<?php echo $encode($amount); ?>"
+>
     <div class="my-3">
         <?php cPAuctions()->template('part/bid-amount'); ?>
     </div>
