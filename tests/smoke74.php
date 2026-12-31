@@ -130,7 +130,7 @@ if (version_compare(PHP_VERSION, '8.2', '>=')) {
         cpAuctionsRequiresPhp();
         $notice = (string) ob_get_clean();
 
-        foreach (['needs PHP 8.2 or higher', 'runs PHP ' . PHP_VERSION, 'Auctions 0.3.5'] as $expected) {
+        foreach (['needs PHP 8.2 or higher', 'runs PHP ' . PHP_VERSION, 'Auctions 0.3.6'] as $expected) {
             if (false === strpos($notice, $expected)) {
                 throw new RuntimeException('the notice does not say "' . $expected . '": ' . $notice);
             }
